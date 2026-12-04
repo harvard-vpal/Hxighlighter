@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.1] - 2026-12-04
+
+### Added
+
+- `launcher.js`: new `treat_all_as_instructor` config flag (default `true`); opt out by adding `<div id="all-instructor-mode">false</div>` to the page. When enabled, all loaded annotations are treated as instructor-owned regardless of `creator.id`.
+- `author-index.js`: added missing `sidebar.js`, `floatingviewer.js`, `hx-colortags-plugin.js`, and `hx-sidebar-tag-tokens.js` to the lite bundle.
+
+### Fixed
+
+- `h-range.js` `getNodeFromXpath`: changed `=== null` guard to `== null` (catches `undefined`), reordered branch to check empty `foundNodes` before index access, added `counter >= foundNodes.length` guard — fixes `TypeError: undefined is not an object (evaluating 'r.children')` on annotations with out-of-range XPath positions.
+- `h-range.js` `getTextNodesFromAnnotationRanges`: added null guard after `normalizeRange` — fixes `TypeError: undefined is not an object (evaluating 'o.startContainer')` when all fallback strategies fail.
+- `launcher.js`: added optional chaining on `#common-inst-display-name` — fixes crash when element is absent.
+- `sidebar.js`: all three `isInstructor` checks and the `instructor_ids` assignment in `addAnnotation` now respect `treat_all_as_instructor`.
+- `xpath-drawer.js`: `annotation-instructor` CSS class now also applied when `treat_all_as_instructor` is set.
+- `texttargetcontroller.js` `setUpViewers`: forwards `treat_all_as_instructor` from `self.options` to the viewer options object.
+
 ## [1.11.0] - 2026-09-11
 
 ### Added
