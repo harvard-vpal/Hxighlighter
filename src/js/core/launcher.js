@@ -10,9 +10,11 @@
       self.tagDict[pair[0]] = pair[1];
     });
     this.mediatype = document.querySelector('#media-type').innerHTML;
-    this.commonname = document.querySelector('#common-inst-display-name').innerHTML;
+    this.commonname = document.querySelector('#common-inst-display-name')?.innerHTML ?? '';
     this.method = document.querySelector('#method')?.innerHTML ?? 'url';
     this.target_selector = document.querySelector('#target-selector')?.innerHTML ?? '.container1';
+    var allInstructorEl = document.querySelector('#all-instructor-mode');
+    this.allInstructorMode = !allInstructorEl || allInstructorEl.innerHTML.trim() !== 'false';
     this.inst_id = $.getUniqueId();
 
     // Resolve annotation mode: prefer #annotation-mode, fall back to #annotations-url
@@ -96,7 +98,8 @@
         'username': self.commonname,
         'user_id': self.commonname,
         'instructors': [self.commonname],
-        'common_instructor_name': self.commonname
+        'common_instructor_name': self.commonname,
+        'treat_all_as_instructor': self.allInstructorMode
       },
       'targets': [{
         'mediaType': 'text',

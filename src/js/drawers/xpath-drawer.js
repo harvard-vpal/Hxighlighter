@@ -106,7 +106,7 @@ var hrange = require('../core/h-range.js');
       if (self.options.user_id === annotation.creator.id) {
         otherLabel += ' annotation-mine';
       }
-      if (self.options.instructors.indexOf(annotation.creator.id) > -1) {
+      if (self.options.treat_all_as_instructor || self.options.instructors.indexOf(annotation.creator.id) > -1) {
         otherLabel += ' annotation-instructor';
       }
       var labelIt = true;

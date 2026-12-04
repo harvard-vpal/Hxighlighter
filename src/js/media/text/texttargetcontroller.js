@@ -253,6 +253,7 @@ require('../../plugins/hx-websockets.js');
         user_id: self.options.user_id,
         common_instructor_name: self.options.common_instructor_name,
         instructors: self.options.instructors,
+        treat_all_as_instructor: self.options.treat_all_as_instructor,
         mediaType: self.media,
       }, self.instance_id));
     });

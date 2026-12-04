@@ -420,7 +420,7 @@ function getNodeFromXpath(root, xpath, offset, ignoreSelector) {
   tree = tree.filter(function(it) { return it.length > 0; });
   var traversingDown = root;
   tree.forEach(function(it) {
-    if (traversingDown === null) { return; }
+    if (traversingDown == null) { return; }
     var selector = it.replace(/\[.*\]/g, '');                          // "div[2]" → "div": element name without sibling index.
     var counter = parseInt(it.replace(/.*?\[(.*)\]/g, '$1'), 10) - 1; // "div[2]" → 1: 1-based XPath index to 0-based array index.
 
@@ -430,13 +430,15 @@ function getNodeFromXpath(root, xpath, offset, ignoreSelector) {
     foundNodes = [].slice.call(foundNodes).filter(function(node) {
       return node.className.indexOf(ignoreSelector) === -1;
     });
-    if (isNaN(counter) || counter < 0) {
+    if (!foundNodes || foundNodes.length === 0) {
+      traversingDown = null;
+    } else if (isNaN(counter) || counter < 0) {
       counter = 0;
       traversingDown = foundNodes[counter];
       while (counter < foundNodes.length - 1 && traversingDown.className.indexOf(ignoreSelector) > -1) {
         traversingDown = foundNodes[++counter];
       }
-    } else if (!foundNodes || foundNodes.length === 0) {
+    } else if (counter >= foundNodes.length) {
       traversingDown = null;
     } else {
       traversingDown = foundNodes[counter];
@@ -665,6 +667,7 @@ function getTextNodesFromAnnotationRanges(ranges, root) {
 
   ranges.forEach(function(range) {
     var normRanged = normalizeRange(range, root, 'annotator-hl');
+    if (!normRanged) { return; }
     var nodes = collectTextNodesInRange(normRanged.startContainer, normRanged);
     textNodesList = textNodesList.concat(nodes.nodes);
   });

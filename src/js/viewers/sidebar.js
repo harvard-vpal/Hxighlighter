@@ -396,7 +396,7 @@ require('jquery-tokeninput/build/jquery.tokeninput.min.js');
     $.subscribeEvent('wsAnnotationDeleted', self.instance_id, function(_, annotation) {
       var filteroptions = jQuery('.btn.user-filter.active').toArray().map(function(button) {return button.id;});
       var isMine = annotation.creator.id === self.options.user_id;
-      var isInstructor = self.options.instructors.indexOf(annotation.creator.id) > -1;
+      var isInstructor = self.options.treat_all_as_instructor || self.options.instructors.indexOf(annotation.creator.id) > -1;
       var isPeer = !isMine && !isInstructor;
 
       if (isMine && filteroptions.indexOf('mine') === -1) {
@@ -412,7 +412,7 @@ require('jquery-tokeninput/build/jquery.tokeninput.min.js');
     $.subscribeEvent('wsAnnotationLoaded', self.instance_id, function(_, annotation, callback, isUpdating) {
       var filteroptions = jQuery('.btn.user-filter.active').toArray().map(function(button) {return button.id;});
       var isMine = annotation.creator.id === self.options.user_id;
-      var isInstructor = self.options.instructors.indexOf(annotation.creator.id) > -1;
+      var isInstructor = self.options.treat_all_as_instructor || self.options.instructors.indexOf(annotation.creator.id) > -1;
       var isPeer = !isMine && !isInstructor;
 
       if (isMine && filteroptions.indexOf('mine') > -1) {
@@ -439,7 +439,7 @@ require('jquery-tokeninput/build/jquery.tokeninput.min.js');
     $.subscribeEvent('shouldDraw', self.instance_id, function(_, annotation, callback) {
       var filteroptions = jQuery('.btn.user-filter.active').toArray().map(function(button) {return button.id;});
       var isMine = annotation.creator.id === self.options.user_id;
-      var isInstructor = self.options.instructors.indexOf(annotation.creator.id) > -1;
+      var isInstructor = self.options.treat_all_as_instructor || self.options.instructors.indexOf(annotation.creator.id) > -1;
       var isPeer = !isMine && !isInstructor;
 
       if (isMine && filteroptions.indexOf('mine') > -1) {
@@ -555,7 +555,9 @@ require('jquery-tokeninput/build/jquery.tokeninput.min.js');
     if (annotation.media !== "comment" && annotation.media !== "Annotation" && $.exists(annotation.tags)) {
       var ann = annotation;
       ann.index = jQuery('.ann-item').length;
-      ann.instructor_ids = self.options.instructors;
+      ann.instructor_ids = self.options.treat_all_as_instructor
+        ? self.options.instructors.concat([annotation.creator.id])
+        : self.options.instructors;
       ann.common_name = (self.options.common_instructor_name && self.options.common_instructor_name !== "") ? self.options.common_instructor_name : ann.creator.name;
       // console.log('ann', ann);
       var annHTML = self.options.TEMPLATES.annotationItem(ann);
